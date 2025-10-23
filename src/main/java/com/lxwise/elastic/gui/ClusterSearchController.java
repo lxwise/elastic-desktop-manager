@@ -622,7 +622,8 @@ public class ClusterSearchController {
 
         if (hitList == null || hitList.isEmpty()) {
             dataTableView.getColumns().clear();
-            dataTableView.getItems().clear();
+            dataTableView.setItems(FXCollections.observableArrayList());
+
             MessageUtils.info(SettingClient.bundle().getString("action.search.alert.noData"));
             return;
         }

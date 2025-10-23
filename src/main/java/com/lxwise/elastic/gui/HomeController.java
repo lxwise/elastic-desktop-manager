@@ -5,8 +5,6 @@ import atlantafx.base.controls.Notification;
 import atlantafx.base.theme.Styles;
 import atlantafx.base.theme.Tweaks;
 import cn.hutool.core.text.CharSequenceUtil;
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.StrUtil;
 import com.lxwise.elastic.ElasticApplication;
 import com.lxwise.elastic.StateStore;
 import com.lxwise.elastic.control.ProgressPane;
@@ -46,8 +44,6 @@ import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -800,6 +796,7 @@ public class HomeController {
     }
 
     public void setSelectorBtn(String name){
+        pageCache.clear();
         textLabel.setText(name);
         graphicBox.getChildren().clear();
         graphicBox.getChildren().addAll(greenCircle, textLabel, arrowIcon);
